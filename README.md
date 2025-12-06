@@ -17,8 +17,8 @@ Trip data processing and visualization system with spatial aggregation using H3 
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
-cd postgis
+git clone https://github.com/JGaviria0/data-engineer-code-challenge.git
+cd data-engineer-code-challenge
 ```
 
 ### 2. Configure environment variables
