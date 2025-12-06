@@ -1,0 +1,95 @@
+<div class="container">
+  <h1>Job Progress</h1>
+  
+  <div class="jobs-grid">
+    @for (job of getJobs(); track job.jobId) {
+      <div class="job-card">
+        <div class="job-id">{{ job.jobId }}</div>
+        <div class="job-percentage">{{ job.percentage }}%</div>
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="job.percentage"></div>
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (jobs.size === 0) {
+    <div class="no-jobs">
+      Waiting for jobs...
+    </div>
+  }
+
+  <h2>Load Trips by Region</h2>
+  <div class="search-container">
+    <select 
+      [(ngModel)]="selectedRegion" 
+      class="region-select"
+    >
+      <option value="">-- Select a region --</option>
+      @for (region of regions; track region) {
+        <option [value]="region">{{ region }}</option>
+      }
+    </select>
+    <button 
+      (click)="loadTripsByRegion()" 
+      [disabled]="isLoading || !selectedRegion"
+      class="load-btn"
+    >
+      {{ isLoading ? 'Loading...' : 'Load Trips' }}
+    </button>
+    <button 
+      (click)="clearMarkers()" 
+      class="clear-btn"
+      [disabled]="tripCount === 0"
+    >
+      Clear
+    </button>
+  </div>
+
+  @if (tripCount > 0) {
+    <div class="trip-count">
+      <span class="count-badge">{{ tripCount }}</span> routes loaded
+      <span class="legend">
+        <span class="legend-item"><span class="dot green"></span> Origin</span>
+        <span class="legend-item"><span class="dot red"></span> Destination</span>
+      </span>
+    </div>
+  }
+
+  <h2>Select Bounding Box</h2>
+  <p class="map-instructions">Use the rectangle tool on the right to draw a bounding box on the map</p>
+  
+  <div id="map"></div>
+
+  @if (weekAverage !== null) {
+    <div class="week-average-box">
+      <h3>Weekly Average Trips</h3>
+      <div class="week-average-value">{{ weekAverage.toFixed(2) }}</div>
+      <span class="week-average-label">trips per week</span>
+    </div>
+  }
+
+  @if (boundingBox) {
+    <div class="coordinates-box">
+      <h3>Bounding Box Coordinates</h3>
+      <div class="coord-grid">
+        <div class="coord-item">
+          <span class="coord-label">Min Longitude (West):</span>
+          <span class="coord-value">{{ boundingBox.minLng.toFixed(6) }}</span>
+        </div>
+        <div class="coord-item">
+          <span class="coord-label">Min Latitude (South):</span>
+          <span class="coord-value">{{ boundingBox.minLat.toFixed(6) }}</span>
+        </div>
+        <div class="coord-item">
+          <span class="coord-label">Max Longitude (East):</span>
+          <span class="coord-value">{{ boundingBox.maxLng.toFixed(6) }}</span>
+        </div>
+        <div class="coord-item">
+          <span class="coord-label">Max Latitude (North):</span>
+          <span class="coord-value">{{ boundingBox.maxLat.toFixed(6) }}</span>
+        </div>
+      </div>
+    </div>
+  }
+</div>

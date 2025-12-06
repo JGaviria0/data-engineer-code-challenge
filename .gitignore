@@ -1,0 +1,14 @@
+.env
+*/.env
+
+*/node_modules
+*/dist
+*/.cache
+*/.next
+*/build
+
+*/.angular
+
+scripts/trips_part_*.csv
+
+*/.vscode

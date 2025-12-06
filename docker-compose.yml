@@ -1,0 +1,127 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: postgis-db
+    restart: unless-stopped
+    networks:
+      - redis_network
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    container_name: redis
+    image: redis:7-alpine
+    command: redis-server --save 20 1 --loglevel warning --requirepass ${REDIS_PASSWORD}
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - redis_network
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD', 'redis-cli', '--raw', 'incr', 'ping']
+      interval: 30s
+      timeout: 3s
+      retries: 5
+
+  bullboard:
+    container_name: bullboard
+    image: venatum/bull-board:latest
+    restart: unless-stopped
+    environment:
+      REDIS_HOST: ${REDIS_HOST:-redis}
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      REDIS_PORT: ${REDIS_PORT:-6379}
+      REDIS_USE_TLS: 'false'
+      BULL_PREFIX: bull
+      USER_LOGIN: ${MONITOR_REDIS_USER}
+      USER_PASSWORD: ${MONITOR_REDIS_PASSWORD}
+      BULL_BOARD_TITLE: 'Mobility API - Bull Board'
+    ports:
+      - '${MONITOR_REDIS_PORT:-7306}:3000'
+    networks:
+      - redis_network
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  mobility-api:
+    container_name: mobility-api
+    build:
+      context: ./mobility-api
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${MOBILITY_API_PORT:-3000}:3000"
+    environment:
+      PORT: ${MOBILITY_API_PORT:-3000}
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/mobility
+      REDIS_HOST: ${REDIS_HOST:-redis}
+      REDIS_PORT: ${REDIS_PORT:-6379}
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      CHUNK_SIZE: ${CHUNK_SIZE:-300}
+    networks:
+      - redis_network
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+  
+  mobility-worker:
+    build:
+      context: ./mobility-worker
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      REDIS_HOST: ${REDIS_HOST:-redis}
+      REDIS_PORT: ${REDIS_PORT:-6379}
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      H3_RESOLUTION: ${H3_RESOLUTION}
+      SRID: ${SRID}
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/mobility
+    networks:
+      - redis_network
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    deploy:
+      replicas: ${WORKER_REPLICAS:-2}
+
+  mobility-client: 
+    container_name: mobility-client
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${MOBILITY_CLIENT_PORT:-4200}:4200"
+    networks:
+      - redis_network
+  
+volumes:
+  redis_data:
+    driver: local
+  postgres-data:
+    driver: local
+  
+networks:
+  redis_network:
+    driver: bridge
+    attachable: true
+    

@@ -1,0 +1,277 @@
+.container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1, h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+h2 {
+  margin-top: 40px;
+}
+
+.jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.job-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.job-id {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 10px;
+  word-break: break-all;
+}
+
+.job-percentage {
+  font-size: 36px;
+  font-weight: bold;
+  color: #4CAF50;
+  margin-bottom: 15px;
+}
+
+.progress-bar {
+  height: 8px;
+  background: #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4CAF50, #8BC34A);
+  transition: width 0.3s ease;
+}
+
+.no-jobs {
+  text-align: center;
+  color: #999;
+  font-size: 18px;
+  padding: 50px;
+}
+
+/* Search container */
+.search-container {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.region-input {
+  padding: 12px 16px;
+  font-size: 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  width: 300px;
+  transition: border-color 0.3s;
+}
+
+.region-input:focus {
+  outline: none;
+  border-color: #4CAF50;
+}
+
+.region-select {
+  padding: 12px 16px;
+  font-size: 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  width: 300px;
+  transition: border-color 0.3s;
+  background: white;
+  cursor: pointer;
+}
+
+.region-select:focus {
+  outline: none;
+  border-color: #4CAF50;
+}
+
+.load-btn {
+  padding: 12px 24px;
+  font-size: 16px;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.load-btn:hover:not(:disabled) {
+  background: #388E3C;
+}
+
+.load-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.clear-btn {
+  padding: 12px 24px;
+  font-size: 16px;
+  background: #F44336;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.clear-btn:hover:not(:disabled) {
+  background: #D32F2F;
+}
+
+.clear-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* Trip count */
+.trip-count {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 16px;
+  color: #666;
+}
+
+.count-badge {
+  display: inline-block;
+  background: #4CAF50;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  margin-right: 5px;
+}
+
+.legend {
+  display: inline-flex;
+  gap: 15px;
+  margin-left: 15px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.dot.green {
+  background: #4CAF50;
+}
+
+.dot.red {
+  background: #F44336;
+}
+
+/* Map styles */
+.map-instructions {
+  text-align: center;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+#map {
+  height: 500px;
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+/* Coordinates box */
+.coordinates-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-top: 20px;
+}
+
+.coordinates-box h3 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.coord-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.coord-item {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  background: #f5f5f5;
+  border-radius: 8px;
+}
+
+.coord-label {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.coord-value {
+  font-size: 18px;
+  font-weight: bold;
+  color: #4CAF50;
+  font-family: monospace;
+}
+
+/* Week Average box */
+.week-average-box {
+  background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 100%);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 6px 12px rgba(76, 175, 80, 0.3);
+  margin: 25px 0;
+  text-align: center;
+  color: white;
+}
+
+.week-average-box h3 {
+  margin: 0 0 15px 0;
+  font-size: 18px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.9;
+}
+
+.week-average-value {
+  font-size: 56px;
+  font-weight: bold;
+  line-height: 1;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.week-average-label {
+  font-size: 14px;
+  opacity: 0.85;
+  text-transform: lowercase;
+}
